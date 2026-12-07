@@ -78,44 +78,44 @@ src_unpack() {
 }
 
 src_install() {
-    cd "${WORKDIR}/data" || die
-    cp -a . "${D}/" || die "Failed to install package files"
+	cd "${WORKDIR}/data" || die
+	cp -a . "${D}/" || die "Failed to install package files"
 
-    rm -rf "${D}/usr/local" || die
-    rm -rf "${D}/usr/share/doc/mullvad-vpn" || die 
+	rm -rf "${D}/usr/local" || die
+	rm -rf "${D}/usr/share/doc/mullvad-vpn" || die 
 
-    if [[ -f "${D}/opt/Mullvad VPN/chrome-sandbox" ]]; then
-        fperms 4755 "/opt/Mullvad VPN/chrome-sandbox"
-    else
-        ewarn "chrome-sandbox not found – sandboxing may fail"
-    fi
+	if [[ -f "${D}/opt/Mullvad VPN/chrome-sandbox" ]]; then
+    	fperms 4755 "/opt/Mullvad VPN/chrome-sandbox"
+	else
+    	ewarn "chrome-sandbox not found – sandboxing may fail"
+	fi
 
-    rm -f "${D}/usr/bin/mullvad-vpn"
-    newbin "${FILESDIR}/mullvad-vpn.sh" mullvad-vpn
+	rm -f "${D}/usr/bin/mullvad-vpn"
+	newbin "${FILESDIR}/mullvad-vpn.sh" mullvad-vpn
 
-    dosym "/opt/Mullvad VPN/resources/CHANGELOG.md" \
-          "/usr/share/doc/${PF}/CHANGELOG.md"
+	dosym "/opt/Mullvad VPN/resources/CHANGELOG.md" \
+		"/usr/share/doc/${PF}/CHANGELOG.md"
 
-    if [[ -f "${D}/opt/Mullvad VPN/resources/apparmor_mullvad" ]]; then
-        insinto /etc/apparmor.d
-        newins "${D}/opt/Mullvad VPN/resources/apparmor_mullvad" mullvad
-    fi
+	if [[ -f "${D}/opt/Mullvad VPN/resources/apparmor_mullvad" ]]; then
+    	insinto /etc/apparmor.d
+	    newins "${D}/opt/Mullvad VPN/resources/apparmor_mullvad" mullvad
+	fi
 
-    if [[ -f "${D}/opt/Mullvad VPN/resources/mullvad-problem-report" ]]; then
-        rm -f "${D}/usr/bin/mullvad-problem-report"
-        dosym "/opt/Mullvad VPN/resources/mullvad-problem-report" \
-              "/usr/bin/mullvad-problem-report"
-    fi
+	if [[ -f "${D}/opt/Mullvad VPN/resources/mullvad-problem-report" ]]; then
+    	rm -f "${D}/usr/bin/mullvad-problem-report"
+	    dosym "/opt/Mullvad VPN/resources/mullvad-problem-report" \
+          "/usr/bin/mullvad-problem-report"
+	fi
 
-    if use systemd; then
-        systemd_dounit "${D}/usr/lib/systemd/system/mullvad-daemon.service"
-        systemd_dounit "${D}/usr/lib/systemd/system/mullvad-early-boot-blocking.service"
-    fi
+	if use systemd; then
+	    systemd_dounit "${D}/usr/lib/systemd/system/mullvad-daemon.service"
+	    systemd_dounit "${D}/usr/lib/systemd/system/mullvad-early-boot-blocking.service"
+	fi
 
-    doinitd "${FILESDIR}/mullvad-daemon"
-    keepdir /var/lib/mullvad
-    fowners mullvad:mullvad /var/lib/mullvad
-    fperms 755 /var/lib/mullvad
+	doinitd "${FILESDIR}/mullvad-daemon"
+	keepdir /var/lib/mullvad
+	fowners mullvad:mullvad /var/lib/mullvad
+	fperms 755 /var/lib/mullvad
 }
 pkg_postinst() {
 	if use systemd; then
