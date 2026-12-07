@@ -3,7 +3,7 @@
 
 EAPI=8
 
-FIREFOX_PATCHSET="firefox-153esr-patches-05.tar.xz"
+FIREFOX_PATCHSET="firefox-153esr-patches-06.tar.xz"
 
 LLVM_COMPAT=( 22 23 )
 
@@ -11,7 +11,7 @@ LLVM_COMPAT=( 22 23 )
 RUST_NEEDS_LLVM=1
 RUST_MIN_VER=1.98.0
 
-PYTHON_COMPAT=( python3_{12..14} )
+PYTHON_COMPAT=( python3_{12..15} )
 PYTHON_REQ_USE="ncurses,sqlite,ssl"
 
 VIRTUALX_REQUIRED="manual"
@@ -33,7 +33,7 @@ PATCH_URIS=(
 )
 
 DESCRIPTION="Waterfox Web Browser"
-L10N_COMMIT="022908fe5b6236c6746d5e2810c9f4f346dd518f"
+L10N_COMMIT="8aeab32f70a816008b30dcc3a3e9cbfd5ee20f12"
 
 SRC_URI="
 	${WF_SRC_BASE_URI}/${WF_PV}.zip -> ${P}.zip
